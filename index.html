@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeFlow AX Snack Bar - 야근은 엑셀에게</title>
+    <style>
+        :root {
+            --primary: #FF8C42;
+            --primary-dark: #e87c36;
+            --secondary: #4A5568;
+            --accent: #2C7A7B;
+            --bg-light: #F7FAFC;
+            --text-dark: #2D3748;
+            --text-light: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* Utility */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: var(--primary);
+            color: var(--text-light);
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(255, 140, 66, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 140, 66, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2D3748 0%, #1a202c 100%);
+            color: var(--text-light);
+            padding: 120px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 60%);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: #CBD5E0;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Problems Section */
+        .problems {
+            padding: 80px 0;
+            background: white;
+            text-align: center;
+        }
+
+        .problems h2 {
+            font-size: 2rem;
+            margin-bottom: 50px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: left;
+            border: 1px solid #E2E8F0;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .solution-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .check-list {
+            list-style: none;
+        }
+
+        .check-list li {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .check-list li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .mockup {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E2E8F0;
+        }
+        
+        .code-block {
+            background: #2D3748;
+            color: #A0AEC0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        .code-block .cmd { color: var(--primary); }
+
+        /* Curriculum */
+        .curriculum {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .curriculum-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .menu-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 25px;
+            border-bottom: 1px solid #E2E8F0;
+            transition: background 0.2s;
+        }
+
+        .menu-item:hover {
+            background: var(--bg-light);
+        }
+
+        .menu-icon {
+            font-size: 2rem;
+            margin-right: 20px;
+            width: 50px;
+            text-align: center;
+        }
+
+        .menu-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .menu-text p {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        /* Review */
+        .reviews {
+            padding: 80px 0;
+            background: #2D3748;
+            color: white;
+            text-align: center;
+        }
+        
+        .review-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 700px;
+            font-style: italic;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        footer {
+            background: var(--bg-light);
+            padding: 40px 0;
+            text-align: center;
+            color: #718096;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .solution-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav style="padding: 20px 0; position: absolute; width: 100%; z-index: 20;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-weight: 800; font-size: 1.5rem; color: var(--text-light);">FreeFlow<span style="color:var(--primary)">.</span></div>
+            <a href="#" style="color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem;">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="brand-badge">🚀 AX Snack Bar Launch</span>
+            <h1>야근은 엑셀에게 맡기세요.<br>당신은 <span style="text-decoration: underline; text-decoration-color: var(--primary);">퇴근</span>하세요.</h1>
+            <p>단 3시간, 코딩 없이 업무 시간을 반으로 줄이는 [자동화 밀키트].<br>지금 바로 시작하세요.</p>
+            <a href="#" class="btn">👉 3시간 완성! 칼퇴 치트키 받기</a>
+        </div>
+    </section>
+
+    <!-- Problems -->
+    <section class="problems">
+        <div class="container">
+            <h2>"오늘도 복사-붙여넣기만 100번째..."</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="card-icon">📉</span>
+                    <h3>분석은 언제 해?</h3>
+                    <p>"데이터 취합하느라 정작 중요한 인사이트 분석은 시작도 못했습니다."</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">😵‍💫</span>
+                    <h3>엑셀이 또 멈췄다</h3>
+                    <p>"수식 하나 꼬여서 처음부터 다시... VLOOKUP의 늪에 빠지셨나요?"</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🐢</span>
+                    <h3>나만 뒤처지는 기분</h3>
+                    <p>"남들은 AI로 날아다니는데, 나는 아직도 수작업 중인 것 같나요?"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="solution">
+        <div class="container">
+            <div class="solution-grid">
+                <div class="solution-content">
+                    <h4 style="color: var(--primary); font-weight: bold; margin-bottom: 10px;">AX Snack Bar</h4>
+                    <h2>도구가 달라지면<br>게임이 바뀝니다.</h2>
+                    <ul class="check-list">
+                        <li><strong>설치 필요 없음 (No-Install):</strong> 구글 로그인만 하면 준비 끝.</li>
+                        <li><strong>한글로 명령하세요:</strong> 복잡한 코드 대신 자연어로.</li>
+                        <li><strong>평생 소장 밀키트:</strong> 복사해서 바로 쓰는 코드 5종 제공.</li>
+                    </ul>
+                    <a href="#" class="btn" style="margin-top: 20px;">밀키트 구경하기</a>
+                </div>
+                <div class="mockup">
+                    <h4 style="margin-bottom: 15px; color: #4A5568;">📂 나만의 자동화 비서</h4>
+                    <div class="code-block">
+                        <span class="cmd">>>></span> 엑셀파일_100개_합쳐줘<br>
+                        [System] ...처리 중...<br>
+                        [System] ✅ 3초 만에 병합 완료!<br><br>
+                        <span class="cmd">>>></span> 경쟁사_뉴스_요약해줘<br>
+                        [System] 📰 오늘 아침 주요 뉴스 3줄 요약...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section class="curriculum">
+        <div class="container">
+            <div class="curriculum-title">
+                <h2>3시간 만에 마스터하는 4코스 정찬</h2>
+                <p>맛있는 레시피로 배우는 자동화의 모든 것</p>
+            </div>
+            <div class="menu-list">
+                <div class="menu-item">
+                    <div class="menu-icon">🥗</div>
+                    <div class="menu-text">
+                        <h4>Appetizer: AI와 대화하는 법</h4>
+                        <p>챗GPT에게 일 제대로 시키는 프롬프트 공식 (30min)</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon">🥩</div>
+                    <div class="menu-text">
+                        <h4>Main Dish 1: 엑셀 지옥 병합기</h4>
+                        <p>100개 파일도 1초 만에 하나로 합치기 (60min)</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon">🍝</div>
+                    <div class="menu-text">
+                        <h4>Main Dish 2: 뉴스 자동 수집 봇</h4>
+                        <p>내가 자는 사이 세상 소식을 긁어오는 크롤러 (60min)</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon">🍰</div>
+                    <div class="menu-text">
+                        <h4>Dessert: 나만의 비서 만들기</h4>
+                        <p>퇴근 후 시간을 벌어주는 에이전트 설계 (30min)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="reviews">
+        <div class="container">
+            <h2>"이걸 진작 알았더라면..."</h2>
+            <div class="review-card">
+                "파이썬이 뱀 이름인 줄 알았던 제가, 이제 팀 내 에이스가 됐습니다. <br>매주 금요일마다 하던 취합 업무가 이제 버튼 하나로 끝나요."
+                <div style="margin-top: 15px; font-weight: bold; font-style: normal;">- 영업지원팀 이OO 사원</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>지금 시작하지 않으면,<br>내일도 야근입니다.</h2>
+            <p style="margin-bottom: 30px; color: #718096;">커피 두 잔 값으로 당신의 저녁을 구매하세요.</p>
+            <a href="#" class="btn" style="padding: 1.5rem 3rem; font-size: 1.2rem;">🚀 FreeFlow 입장하기</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 FreeFlow. All rights reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">One Logic, Infinite Possibilities.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
